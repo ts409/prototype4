@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ホーム</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap" rel="stylesheet">
+</head>
+
+<body class="page-index">
+<header>
+
+    <h1 class="logo">EmoColor</h1>
+   <button
+    class="hamburger"
+    id="hamburger"
+    type="button"
+    aria-label="メニューを開く"
+    aria-expanded="false"
+    aria-controls="nav"
+ >
+    <span></span>
+    <span></span>
+    <span></span>
+   </button>
+    <nav id="nav">
+
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="emotion.html">Emotion</a></li>
+            <li><a href="paint.html">Paint</a></li>
+            <li><a href="share.html">Share</a></li>
+            <li><a href="about.html">About</a></li>
+            
+        </ul>
+
+    </nav>
+
+</header>
+
+<main>
+    <h1>感情を色に</h1>
+    <p></p>
+</main>
+
+<!-- スプラッシュ画面 -->
+<div id="splash">
+
+    <!-- 上から落ちるインクの雫 -->
+<div class="ink-drops">
+    <span class="ink-drop"></span>
+</div>
+
+    <!-- 水槽の液体 -->
+    <div class="water">
+
+    </div>
+
+    <!-- ロゴ -->
+    <h1 class="splash-logo">Emotion × Color</h1>
+
+</div>
+
+<script>
+const colors = [
+    "#FFD6D6",
+    "#A7C7E7",
+    "#FFB347",
+    "#FF6961",
+    "#77DD77",
+    "#CDB4DB"
+];
+
+let index = 0;
+
+/* 背景初期色 */
+document.body.style.backgroundColor = colors[0];
+
+/* スプラッシュ画面 */
+window.addEventListener("load", () => {
+    const splash = document.getElementById("splash");
+
+    if (!splash) return;
+
+    // 4.8秒後にフェードアウト
+    setTimeout(() => {
+        splash.classList.add("hide");
+
+        // フェードアウト終了後に完全に非表示
+        setTimeout(() => {
+            splash.style.display = "none";
+        }, 1000);
+
+    }, 4800);
+});
+
+/* 背景色変更 */
+setInterval(() => {
+    index = (index + 1) % colors.length;
+    document.body.style.backgroundColor = colors[index];
+}, 5000);
+</script>
+
+<script src="script.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>
